@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Ticiano Barabino — Portfolio</title>
+<style>
+  :root {
+    --accent: #1F3864;
+    --accent-light: #2E5090;
+    --bg: #0f1420;
+    --card: #171d2b;
+    --text: #e8ecf4;
+    --muted: #9aa4b8;
+    --border: #26304a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 60px 24px; }
+
+  header { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+  header img {
+    width: 96px; height: 96px; border-radius: 50%;
+    object-fit: cover; border: 3px solid var(--accent-light);
+  }
+  header h1 { font-size: 1.8rem; color: #fff; }
+  header p.role { color: var(--accent-light); font-weight: 600; margin-top: 4px; }
+  header p.loc { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+  .lang-switch { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+  .lang-switch button {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 16px; font-size: 0.85rem; cursor: pointer; border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .lang-switch button.active { background: var(--accent-light); border-color: var(--accent-light); font-weight: 600; }
+  .lang-switch button:first-child { border-radius: 20px 0 0 20px; }
+  .lang-switch button:last-child { border-radius: 0 20px 20px 0; }
+
+  nav.links { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  nav.links a {
+    color: var(--text); text-decoration: none; font-size: 0.85rem;
+    border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px;
+    transition: all 0.2s;
+  }
+  nav.links a:hover { border-color: var(--accent-light); background: var(--accent-light); }
+
+  section { margin-bottom: 44px; }
+  section h2 {
+    font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--accent-light); border-bottom: 1px solid var(--border);
+    padding-bottom: 10px; margin-bottom: 20px;
+  }
+
+  .about p { color: var(--muted); max-width: 640px; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills span {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; color: var(--text);
+  }
+
+  .project {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 24px; margin-bottom: 18px;
+  }
+  .project h3 { color: #fff; font-size: 1.1rem; margin-bottom: 6px; }
+  .project p.desc { color: var(--muted); margin-bottom: 12px; font-size: 0.95rem; }
+  .project .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .project .tags span {
+    background: rgba(46,80,144,0.25); color: var(--accent-light);
+    font-size: 0.75rem; padding: 3px 10px; border-radius: 12px;
+  }
+  .project a {
+    color: var(--accent-light); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+  }
+  .project a:hover { text-decoration: underline; }
+
+  .exp-item { margin-bottom: 22px; }
+  .exp-item .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .exp-item h3 { color: #fff; font-size: 1rem; }
+  .exp-item .dates { color: var(--muted); font-size: 0.85rem; }
+  .exp-item ul { margin-top: 8px; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+  .exp-item li { margin-bottom: 4px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 0 10px; border-top: 1px solid var(--border); margin-top: 20px; }
+  footer a { color: var(--accent-light); text-decoration: none; }
+
+  [data-en] { display: none; }
+  html.lang-en [data-es] { display: none; }
+  html.lang-en [data-en] { display: inline; }
+  html.lang-en section [data-en],
+  html.lang-en .about [data-en],
+  html.lang-en .exp-item [data-en] { display: block; }
+  html.lang-en li[data-en] { display: list-item; }
+  html.lang-en span[data-en] { display: inline-block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="lang-switch">
+    <button id="btn-es" class="active" onclick="setLang('es')">ES</button><button id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <header>
+    <img src="foto.jpg" alt="Marco Ticiano Barabino">
+    <div>
+      <h1>Marco Ticiano Barabino</h1>
+      <p class="role">
+        <span data-es>Desarrollador C# / .NET · Analista de Datos</span><span data-en>C# / .NET Developer · Data Analyst</span>
+      </p>
+      <p class="loc">
+        <span data-es>Córdoba, Argentina</span><span data-en>Córdoba, Argentina</span>
+      </p>
+      <nav class="links">
+        <a href="https://github.com/ticiano20" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/ticiano-barabino-4588451a1" target="_blank">LinkedIn</a>
+        <a href="mailto:barabinoticiano@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="about">
+    <h2><span data-es>Sobre mí</span><span data-en>About me</span></h2>
+    <p data-es>Estudiante de la Tecnicatura Universitaria en Programación (UTN) y de la Licenciatura en Ciberdefensa (UNDEF). Desarrollo aplicaciones en C# aplicando Clean Architecture, con base sólida en SQL Server. Integro herramientas de IA (Claude, ChatGPT) en mi flujo de trabajo para acelerar el desarrollo sin perder criterio propio sobre arquitectura y buenas prácticas.</p>
+    <p data-en>Programming student (UTN) and Cyberdefense student (UNDEF). I build applications in C# applying Clean Architecture, with a strong foundation in SQL Server. I integrate AI tools (Claude, ChatGPT) into my development workflow to speed up iteration, without losing my own judgment on architecture and best practices.</p>
+  </section>
+
+  <section class="skills-section">
+    <h2><span data-es>Stack técnico</span><span data-en>Tech Stack</span></h2>
+    <div class="skills">
+      <span>C#</span><span>.NET</span><span>SQL Server</span><span>Entity Framework Core</span>
+      <span>Clean Architecture</span><span data-es>APIs REST</span><span data-en>REST APIs</span><span>Windows Forms</span>
+      <span>JavaScript</span><span>HTML/CSS</span><span>Git &amp; GitHub</span>
+      <span><span data-es>Power BI (en formación)</span><span data-en>Power BI (learning)</span></span>
+      <span><span data-es>Python (en formación)</span><span data-en>Python (learning)</span></span>
+    </div>
+  </section>
+
+  <section class="projects">
+    <h2><span data-es>Proyecto destacado</span><span data-en>Featured Project</span></h2>
+    <div class="project">
+      <h3>Sistema de Turnos</h3>
+      <p class="desc" data-es>Sistema de gestión de turnos para un centro de salud, desarrollado en C# aplicando Clean Architecture, con base de datos relacional en SQL Server modelada mediante Entity Framework Core (Code First) y una API REST como capa de presentación.</p>
+      <p class="desc" data-en>Appointment scheduling system for a health center, built in C# applying Clean Architecture, with a relational database in SQL Server modeled using Entity Framework Core (Code First) and a REST API as the presentation layer.</p>
+      <div class="tags">
+        <span>C#</span><span>.NET</span><span>SQL Server</span><span>EF Core</span><span>Clean Architecture</span><span>REST API</span>
+      </div>
+      <a href="https://github.com/ticiano20/Sistema-Turnos" target="_blank">
+        <span data-es>Ver repositorio →</span><span data-en>View repository →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="experience">
+    <h2><span data-es>Experiencia</span><span data-en>Experience</span></h2>
+
+    <div class="exp-item">
+      <div class="top">
+        <h3><span data-es>Gestión de datos e inventario</span><span data-en>Data &amp; Inventory Management</span> — Bertolina Bikes</h3>
+        <span class="dates"><span data-es>2025 – Actualidad</span><span data-en>2025 – Present</span></span>
+      </div>
+      <ul>
+        <li data-es>Gestión de bases de datos SQL: consultas, carga y actualización de datos en entorno productivo.</li>
+        <li data-en>SQL database management: queries, data entry, and updates in a production environment.</li>
+        <li data-es>Operación de sistemas de gestión (ERP) y herramientas de ecommerce vinculadas a Mercado Libre.</li>
+        <li data-en>Operation of management systems (ERP) and e-commerce tools integrated with Mercado Libre.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="top">
+        <h3><span data-es>Atención al cliente</span><span data-en>Customer Service Representative</span> — Evoltis (Tarjeta Naranja)</h3>
+        <span class="dates">2020 – 2025</span>
+      </div>
+      <ul>
+        <li data-es>Registro y actualización de información en sistemas CRM durante 5 años.</li>
+        <li data-en>Recorded and updated information in CRM systems for 5 years.</li>
+        <li data-es>Resolución de casos y coordinación con distintas áreas internas.</li>
+        <li data-en>Resolved cases and coordinated with internal teams.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="education">
+    <h2><span data-es>Educación</span><span data-en>Education</span></h2>
+    <div class="exp-item">
+      <div class="top">
+        <h3><span data-es>Tecnicatura Universitaria en Programación</span><span data-en>Associate Degree in Programming</span> — UTN (FRC)</h3>
+        <span class="dates"><span data-es>En curso desde 2024</span><span data-en>In progress since 2024</span></span>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="top">
+        <h3><span data-es>Licenciatura en Ciberdefensa</span><span data-en>Bachelor's Degree in Cyberdefense</span> — UNDEF</h3>
+        <span class="dates"><span data-es>En curso desde 2026</span><span data-en>In progress since 2026</span></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>📧 <a href="mailto:barabinoticiano@gmail.com">barabinoticiano@gmail.com</a> · 📱 +54 9 351 631 3396</p>
+  </footer>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.documentElement.classList.toggle('lang-en', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    localStorage.setItem('portfolio-lang', lang);
+  }
+  const saved = localStorage.getItem('portfolio-lang');
+  if (saved === 'en') setLang('en');
+</script>
+
+</body>
+</html>
